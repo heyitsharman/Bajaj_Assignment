@@ -9,7 +9,7 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-// -------- HEALTH API ----------
+
 app.get("/health", (req, res) => {
   res.status(200).json({
     is_success: true,
@@ -17,7 +17,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-// --------- MAIN POST /bfhl ----------
 app.post("/bfhl", async (req, res) => {
   try {
     const body = req.body;
@@ -77,7 +76,7 @@ app.post("/bfhl", async (req, res) => {
 });
 
 
-// ------------- UTILITY FUNCTIONS ----------------
+
 
 function fibonacci(n) {
   if (n <= 0) return [];
@@ -110,7 +109,7 @@ async function aiResponse(question) {
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
   process.env.GEMINI_API_KEY;
 
-  // Force AI to give only one word
+
   const strictQuestion = question + "\nGive ONLY the one-word answer. No sentences.";
 
   const response = await axios.post(url, {
@@ -125,15 +124,12 @@ async function aiResponse(question) {
   const text =
     response.data.candidates?.[0]?.content?.parts?.[0]?.text || "";
 
-  // Clean output (remove symbols, newlines)
   const clean = text
-    .replace(/[^a-zA-Z ]/g, "") // remove ** or punctuation
+    .replace(/[^a-zA-Z ]/g, "") 
     .trim()
-    .split(" ")[0]; // take first clean word
+    .split(" ")[0]; 
 
   return clean;
 }
 
-
-// ----------- SERVER LISTEN ----------------
 app.listen(3000, () => console.log("Server running on port 3000"));
